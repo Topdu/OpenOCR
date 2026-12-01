@@ -399,6 +399,7 @@ If you find our method useful for your research, please cite:
   title={UniRec-0.1B: Unified Text and Formula Recognition with 0.1B Parameters},
   author={Yongkun Du and Zhineng Chen and Yazhen Xie and Weikang Bai and Hao Feng and Wei Shi and Yuchen Su and Can Huang and Yu-Gang Jiang},
   booktitle={ECCV},
-  year={2026}
+  year={2026},
+  pages={36-55}
 }
 ```
