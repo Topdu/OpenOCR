@@ -1,6 +1,6 @@
-# UniRec-0.1B: Unified Text and Formula Recognition with 0.1B Parameters
+# UniRec-0.1B: Unified Text and Formula Recognition with 0.1B Parameters (ECCV 2026)
 
-\[[Paper](https://arxiv.org/pdf/2512.21095)\] \[[ModelScope Model](https://www.modelscope.cn/models/topdktu/unirec-0.1b)\] \[[HuggingFace Model](https://huggingface.co/topdu/unirec-0.1b)\] \[[ModelScope Demo](https://www.modelscope.cn/studios/topdktu/OpenOCR-UniRec-Demo)\] \[[Hugging Face Demo](https://huggingface.co/spaces/topdu/OpenOCR-UniRec-Demo)\] \[[Local Demo](#local-demo)\] \[[UniRec40M Dataset](https://huggingface.co/datasets/topdu/UniRec40M)\]
+\[[ECCV 2026 Paper](https://eccv.ecva.net/virtual/2026/poster/5352)\] \[[arXiv](https://arxiv.org/pdf/2512.21095)\] \[[ModelScope Model](https://www.modelscope.cn/models/topdktu/unirec-0.1b)\] \[[HuggingFace Model](https://huggingface.co/topdu/unirec-0.1b)\] \[[ModelScope Demo](https://www.modelscope.cn/studios/topdktu/OpenOCR-UniRec-Demo)\] \[[Hugging Face Demo](https://huggingface.co/spaces/topdu/OpenOCR-UniRec-Demo)\] \[[Local Demo](#local-demo)\] \[[UniRec40M Dataset](https://huggingface.co/datasets/topdu/UniRec40M)\]
 
 ## Introduction
 
@@ -395,10 +395,10 @@ Train:
 If you find our method useful for your research, please cite:
 
 ```bibtex
-@article{du2025unirec,
+@inproceedings{du2025unirec,
   title={UniRec-0.1B: Unified Text and Formula Recognition with 0.1B Parameters},
   author={Yongkun Du and Zhineng Chen and Yazhen Xie and Weikang Bai and Hao Feng and Wei Shi and Yuchen Su and Can Huang and Yu-Gang Jiang},
-  journal={arXiv preprint arXiv:2512.21095},
-  year={2025}
+  booktitle={ECCV},
+  year={2026}
 }
 ```

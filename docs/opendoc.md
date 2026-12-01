@@ -115,10 +115,10 @@ python tools/infer_doc.py --input_path ../doc_img_or_pdf --output_path ./output 
 If you find our method useful for your research, please cite:
 
 ```bibtex
-@article{du2025unirec,
+@inproceedings{du2025unirec,
   title={UniRec-0.1B: Unified Text and Formula Recognition with 0.1B Parameters},
   author={Yongkun Du and Zhineng Chen and Yazhen Xie and Weikang Bai and Hao Feng and Wei Shi and Yuchen Su and Can Huang and Yu-Gang Jiang},
-  journal={arXiv preprint arXiv:2512.21095},
-  year={2025}
+  booktitle={ECCV},
+  year={2026}
 }
 ```
