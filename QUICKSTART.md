@@ -28,6 +28,10 @@ python build_package.py
 pip install ./build/dist/openocr_python-*.whl
 ```
 
+## OpenOCRv2
+
+Use the [OpenOCRv2 Python quick start](./docs/openocrv2.md#quick-start) to run multilingual text detection and recognition with either the AR or CTC model. The [model guide](./docs/openocrv2.md) also covers detection only, crop recognition, and training from source.
+
 ## Command Line Usage
 
 ### 1. Text Detection + Recognition (OCR)

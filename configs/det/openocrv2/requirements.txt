@@ -1,0 +1,4 @@
+pyarrow>=14.0
+scipy>=1.10
+shapely>=2.0
+timm==1.0.30
