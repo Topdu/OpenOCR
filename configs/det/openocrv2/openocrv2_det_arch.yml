@@ -1,0 +1,27 @@
+# Build the detector, loss, and postprocessor through the OpenOCR registries.
+# For training, pass openocrv2_det.json to tools/train_openocrv2_det.py.
+
+Architecture:
+  model_type: det
+  Backbone:
+    name: HGNetV2
+    variant: hgnetv2_b4
+    deformable: true
+    norm_eval: false
+  Neck:
+    name: LRAProjection
+    out_channels: 256
+  Head:
+    name: LRAHead
+    num_coefficients: 14
+    upsample: 4
+
+Loss:
+  name: LRALoss
+  basis_path: assets/lra_totaltext_14.npz
+  stride: 4
+
+PostProcess:
+  name: LRAPostProcess
+  basis_path: assets/lra_totaltext_14.npz
+  stride: 4

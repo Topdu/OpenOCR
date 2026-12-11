@@ -24,6 +24,8 @@ This skill enables intelligent text extraction, document parsing, and universal 
 
 ## How to Use
 
+For OpenOCRv2 specifically, use the [OpenOCRv2 Transformers quick start](./openocrv2.md#quick-start) with the AR or CTC recognizer.
+
 1. Provide the image, scanned document, or PDF
 2. Optionally specify the task type (det/rec/ocr/unirec/doc)
 3. I'll extract text, formulas, tables, or full document structure
