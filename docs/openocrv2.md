@@ -8,6 +8,12 @@ OpenOCRv2 is the second-generation general OCR system from the OpenOCR Team. Its
 
 The two pipelines share the detector and use independently trained recognizers. The AR recognizer prioritizes accuracy, and the CTC recognizer uses parallel decoding for faster inference. Both pipelines are evaluated on the ICDAR Series Benchmark, CC-OCR, and OCRBench v2 Subset.
 
+## Language Support
+
+Both the AR and CTC recognizers support **229 languages across 10 scripts**. You can use either recognizer without specifying the input language.
+
+OpenOCRv2 supports Latin, Cyrillic, Chinese (Simplified and Traditional), Japanese, Korean, Arabic, Devanagari (Hindi), Bengali (Bangla), Thai, and Tibetan.
+
 ## Models
 
 | Model | Parameters | Configuration | Pretrained weights |

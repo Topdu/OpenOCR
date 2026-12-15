@@ -29,7 +29,8 @@ OpenOCR aims to build a comprehensive open-source ecosystem for General-OCR, bri
 - 🔥**OpenOCRv2: A general OCR system for scenes, documents, and multiple languages**
 
   - ⚡\[[Quick Start](./docs/openocrv2.md#quick-start)\] \[[Training](./docs/openocrv2.md#model-training)\] \[[Technical Report](https://arxiv.org/abs/2612.19433)\] \[[Model](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[Evaluation Data](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[Leaderboard & Viewer](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\]
-  - Advances the OpenOCR Team's LRANet, Prism, and SVTRv2 algorithms for multilingual text detection and recognition.
+  - Both the AR and CTC recognizers support **229 languages across 10 scripts**. You can use either recognizer without specifying the input language.
+  - Builds on the OpenOCR Team's LRANet, Prism, and SVTRv2 algorithms for text detection and recognition.
   - Pairs a 9.4M-parameter contour detector with a 36.7M-parameter autoregressive recognizer or a 22.0M-parameter CTC recognizer.
 
 - 🔥**OpenDoc-0.1B: Ultra-Lightweight Document Parsing System with 0.1B Parameters**

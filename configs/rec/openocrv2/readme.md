@@ -1,5 +1,7 @@
 # OpenOCRv2-Rec
 
+Both the AR and CTC recognizers support **229 languages across 10 scripts**.
+
 See the [OpenOCRv2 model guide](../../../docs/openocrv2.md) for pretrained weights and inference, and [Text Recognition](../../../docs/openocrv2.md#text-recognition) for data preparation, training, and evaluation.
 
 | Configuration | Decoder | Parameters |

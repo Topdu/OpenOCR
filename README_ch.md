@@ -29,7 +29,8 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 - 🔥**OpenOCRv2：面向场景、文档与多语言的通用 OCR 系统**
 
   - ⚡\[[快速开始](./docs/openocrv2.md#quick-start)\] \[[训练](./docs/openocrv2.md#model-training)\] \[[技术报告](https://arxiv.org/abs/2612.19433)\] \[[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[评测数据](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[排行榜与可视化](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\]
-  - 基于 OpenOCR Team 的 LRANet、Prism 和 SVTRv2 算法改进，支持多语言文本检测与识别。
+  - AR 和 CTC 两个识别器均支持 **229 种语言，涵盖 10 种书写系统**，推理时无需指定语种。
+  - 基于 OpenOCR Team 的 LRANet、Prism 和 SVTRv2 算法改进，支持文本检测与识别。
   - 将 940 万参数的文本轮廓检测器与 3670 万参数的自回归识别器或 2200 万参数的 CTC 识别器组合使用。
 
 - 🔥**OpenDoc-0.1B: Ultra-Lightweight Document Parsing System with 0.1B Parameters**
