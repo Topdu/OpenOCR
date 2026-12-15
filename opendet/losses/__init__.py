@@ -3,6 +3,7 @@ from importlib import import_module
 
 name_to_module = {
     'DBLoss': '.db_loss',
+    'LRALoss': '.lra_loss',
 }
 
 

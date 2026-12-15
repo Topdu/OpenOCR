@@ -2,6 +2,11 @@ __all__ = ['build_backbone']
 
 
 def build_backbone(config):
+    if config.get('name') == 'HGNetV2':
+        from .hgnetv2 import HGNetV2
+        config.pop('name')
+        return HGNetV2(**config)
+
     # det backbone
     from .repvit import RepSVTR_det
 

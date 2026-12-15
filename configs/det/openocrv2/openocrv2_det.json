@@ -1,0 +1,48 @@
+{
+  "model": {
+    "backbone": "hgnetv2_b4",
+    "num_coefficients": 14,
+    "deformable": true,
+    "upsample": 4,
+    "backbone_norm_eval": false
+  },
+  "basis": "assets/lra_totaltext_14.npz",
+  "image_size": 1600,
+  "batch_size": 28,
+  "epochs": 3,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "min_lr": 1e-07,
+  "warmup_steps": 2000,
+  "grad_clip": 5.0,
+  "ema": true,
+  "augment": true,
+  "seed": 42,
+  "log_interval": 50,
+  "save_interval": 5000,
+  "keep_checkpoints": 3,
+  "repeat": 1,
+  "amp": true,
+  "workers": 8,
+  "output": "output/det/openocrv2",
+  "train": {
+    "dataset": "parquet",
+    "parquet_files": [
+      "../../data/det/train-*.parquet"
+    ],
+    "shuffle_buffer": 2048,
+    "read_unit_row_groups": 16
+  },
+  "crop_augmentation": {
+    "random_crop_prob": 0.1,
+    "single_text_crop_prob": 0.1,
+    "area_range": [
+      0.1,
+      0.9
+    ],
+    "min_crop_side": 4,
+    "max_attempts": 32,
+    "max_single_candidates": 32,
+    "min_polygon_area": 1.0
+  }
+}

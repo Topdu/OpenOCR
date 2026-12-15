@@ -162,7 +162,7 @@ class RatioSampler(Sampler):
                     drop = np.concatenate([w, h, drop, ra_wh], axis=-1)
 
                     batch_ratio.append(drop.tolist())
-                    batch_list += batch_ratio
+                batch_list += batch_ratio
             else:
                 print(self.rank, num_ratio, ratio * self.base_im_h,
                       batch_size_ratio)
