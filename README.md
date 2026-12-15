@@ -28,7 +28,7 @@ OpenOCR aims to build a comprehensive open-source ecosystem for General-OCR, bri
 
 - 🔥**OpenOCRv2: A general OCR system for scenes, documents, and multiple languages**
 
-  - ⚡\[[Quick Start](./docs/openocrv2.md#quick-start)\] \[[Training](./docs/openocrv2.md#model-training)\] \[[Model](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[Technical Report](./docs/openocrv2.md#citation)\]
+  - ⚡\[[Quick Start](./docs/openocrv2.md#quick-start)\] \[[Training](./docs/openocrv2.md#model-training)\] \[[Technical Report](https://arxiv.org/abs/2612.19433)\] \[[Model](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[Evaluation Data](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[Leaderboard & Viewer](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\]
   - Advances the OpenOCR Team's LRANet, Prism, and SVTRv2 algorithms for multilingual text detection and recognition.
   - Pairs a 9.4M-parameter contour detector with a 36.7M-parameter autoregressive recognizer or a 22.0M-parameter CTC recognizer.
 
@@ -79,7 +79,7 @@ OpenOCR aims to build a comprehensive open-source ecosystem for General-OCR, bri
 
 ## Ours OCR algorithms
 
-- [**OpenOCRv2**](./docs/openocrv2.md) (*OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems.* [Report and citation](./docs/openocrv2.md#citation), [Model](https://huggingface.co/Yesianrohn/OpenOCRv2))
+- [**OpenOCRv2**](./docs/openocrv2.md) (*OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems.* [arXiv:2612.19433](https://arxiv.org/abs/2612.19433), [BibTeX](./docs/openocrv2.md#citation), [Model](https://huggingface.co/Yesianrohn/OpenOCRv2))
 - [**ScriptMoE**](./configs/rec/scriptmoe/) (*Xingsong Ye, Yongkun Du, Jiaxin Zhang, Zhixian Li, Chong Sun, Chen Li, Jing Lyu, Lianwen Jin, Zhineng Chen\*. All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts,* Preprint. [Doc](./configs/rec/scriptmoe/), [Code](https://github.com/YesianRohn/ScriptMoE), [Demo&Model](https://huggingface.co/spaces/Yesianrohn/MultilingualOCR-Demo))
 - [**UniRec-0.1B**](./docs/unirec.md) (*Yongkun Du, Zhineng Chen, Yazhen Xie, Weikang Bai, Hao Feng, Wei Shi, Yuchen Su, Can Huang, Yu-Gang Jiang. UniRec-0.1B: Unified Text and Formula Recognition with 0.1B Parameters,* ECCV 2026. [Doc](./docs/unirec.md), [Paper](https://eccv.ecva.net/virtual/2026/poster/5352))
 - [**MDiff4STR**](./configs/rec/mdiff4str/) (*Yongkun Du, Miaomiao Zhao, Songlin Fan, Zhineng Chen\*, Caiyan Jia, Yu-Gang Jiang. MDiff4STR: Mask Diffusion Model for Scene Text Recognition,* AAAI 2026 Oral. [Doc](./configs/rec/mdiff4str/), [Paper](https://arxiv.org/abs/2512.01422))
@@ -98,6 +98,7 @@ OpenOCR aims to build a comprehensive open-source ecosystem for General-OCR, bri
 
 ## Recent Updates
 
+- **2026.12.15**: 🔥 The [OpenOCRv2 Technical Report](https://arxiv.org/abs/2612.19433) is now on [Hugging Face Papers](https://huggingface.co/papers/2612.19433). Download the [evaluation data](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval) or compare predictions by image in the [interactive leaderboard](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer).
 - **2026.12.11**: 🔥 Added [OpenOCRv2](./docs/openocrv2.md) training code and configurations for multilingual text detection and recognition. See [Quick Start](./docs/openocrv2.md#quick-start) and [Model](https://huggingface.co/Yesianrohn/OpenOCRv2).
 - **2026.12.01**: Our paper [UniRec-0.1B](https://eccv.ecva.net/virtual/2026/poster/5352) is accepted by ECCV 2026. Accessible in [Doc](./docs/unirec.md).
 - **2026.09.21**: 🔥 Releasing [ScriptMoE](./configs/rec/scriptmoe/): All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts. Accessible in [Doc](./configs/rec/scriptmoe/) and [Demo&Model](https://huggingface.co/spaces/Yesianrohn/MultilingualOCR-Demo).
@@ -169,7 +170,7 @@ OpenOCR aims to build a comprehensive open-source ecosystem for General-OCR, bri
 | [ViT-CTC](./configs/rec/svtrs/)               |                                                                                                | ✅       | ✅         |                                             |
 | [MDiff4STR](./configs/rec/mdiff4str/)         | [AAAI 2025 Oral](https://arxiv.org/abs/2512.01422)                                             | ✅       | ✅         |                                             |
 | [ScriptMoE](./configs/rec/scriptmoe/)         | Preprint                                                                                       | ✅       | ✅         | [YesianRohn](https://github.com/YesianRohn) |
-| [OpenOCRv2-Rec (AR and CTC)](./configs/rec/openocrv2/) | [Technical Report](./docs/openocrv2.md#citation) | ✅ | ✅ | [YesianRohn](https://github.com/YesianRohn) |
+| [OpenOCRv2-Rec (AR and CTC)](./configs/rec/openocrv2/) | [arXiv 2026](https://arxiv.org/abs/2612.19433) | ✅ | ✅ | [YesianRohn](https://github.com/YesianRohn) |
 
 ### Scene Text Detection (STD)
 

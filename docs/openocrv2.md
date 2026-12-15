@@ -1,6 +1,6 @@
 # OpenOCRv2: A general OCR system for scenes, documents, and multiple languages
 
-⚡\[[Quick Start](#quick-start)\] \[[Model](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[Training](#model-training)\] \[[Technical Report](#citation)\]
+⚡\[[Quick Start](#quick-start)\] \[[Training](#model-training)\] \[[Technical Report](https://arxiv.org/abs/2612.19433)\] \[[Model](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[Evaluation Data](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[Leaderboard & Viewer](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\] \[[Citation](#citation)\]
 
 ## Introduction
 
@@ -98,15 +98,24 @@ python tools/eval_rec.py \
     -o Global.pretrained_model=path/to/best.pth
 ```
 
+## Evaluation
+
+The [OpenOCRv2-Eval dataset](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval) includes scores, predictions, and inference latency for the ICDAR Series Benchmark, CC-OCR, and OCRBench v2 Subset. Follow the [evaluation guide](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval/blob/main/evaluation/README.md) to score your own predictions.
+
+The [interactive leaderboard and viewer](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer) lets you compare models across 35 tasks, view predictions for the same image side by side, and load your own JSONL predictions.
+
 ## Citation
 
-**OpenOCRv2 Technical Report.** arXiv identifier pending.
+[OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems](https://arxiv.org/abs/2612.19433) · [Hugging Face Papers](https://huggingface.co/papers/2612.19433)
 
 ```bibtex
-@article{Ye2026OpenOCRv2,
-  title={{OpenOCRv2} Technical Report: Towards the 2.0 Era of Open-Source General {OCR} Systems},
+@misc{ye2026openocrv2technicalreport20,
+  title={OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems},
   author={Xingsong Ye and Yongkun Du and Yuchen Su and Yanglin Huang and Zhixian Li and Cong Xu and Leyu Zhou and Conghan Yue and Zuxuan Wu and Yu-Gang Jiang and Zhineng Chen},
-  journal={arXiv preprint},
-  year={2026}
+  year={2026},
+  eprint={2612.19433},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.19433},
 }
 ```

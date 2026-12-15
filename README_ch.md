@@ -28,7 +28,7 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 
 - 🔥**OpenOCRv2：面向场景、文档与多语言的通用 OCR 系统**
 
-  - ⚡\[[快速开始](./docs/openocrv2.md#quick-start)\] \[[训练](./docs/openocrv2.md#model-training)\] \[[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[技术报告](./docs/openocrv2.md#citation)\]
+  - ⚡\[[快速开始](./docs/openocrv2.md#quick-start)\] \[[训练](./docs/openocrv2.md#model-training)\] \[[技术报告](https://arxiv.org/abs/2612.19433)\] \[[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[评测数据](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[排行榜与可视化](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\]
   - 基于 OpenOCR Team 的 LRANet、Prism 和 SVTRv2 算法改进，支持多语言文本检测与识别。
   - 将 940 万参数的文本轮廓检测器与 3670 万参数的自回归识别器或 2200 万参数的 CTC 识别器组合使用。
 
@@ -76,7 +76,7 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 
 ## 自研OCR算法
 
-- [**OpenOCRv2**](./docs/openocrv2.md)（*OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems.* [技术报告与引用](./docs/openocrv2.md#citation)，[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)）
+- [**OpenOCRv2**](./docs/openocrv2.md)（*OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems.* [arXiv:2612.19433](https://arxiv.org/abs/2612.19433)，[BibTeX](./docs/openocrv2.md#citation)，[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)）
 - [**ScriptMoE**](./configs/rec/scriptmoe/) (*Xingsong Ye, Yongkun Du, Jiaxin Zhang, Zhixian Li, Chong Sun, Chen Li, Jing Lyu, Lianwen Jin, Zhineng Chen\*. All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts,* Preprint. [Doc](./configs/rec/scriptmoe/), [Code](https://github.com/YesianRohn/ScriptMoE), [Demo&Model](https://huggingface.co/spaces/Yesianrohn/MultilingualOCR-Demo))
 - [**UniRec-0.1B**](./configs/rec/unirec/) (*Yongkun Du, Zhineng Chen, Yazhen Xie, Weikang Bai, Hao Feng, Wei Shi, Yuchen Su, Can Huang, Yu-Gang Jiang. UniRec-0.1B: Unified Text and Formula Recognition with 0.1B Parameters,* ECCV 2026. [Doc](./docs/unirec.md), [Paper](https://eccv.ecva.net/virtual/2026/poster/5352))
 - [**MDiff4STR**](./configs/rec/mdiff4str/) (*Yongkun Du, Miaomiao Zhao, Songlin Fan, Zhineng Chen\*, Caiyan Jia, Yu-Gang Jiang. MDiff4STR: Mask Diffusion Model for Scene Text Recognition,* AAAI 2026 Oral. [Doc](./configs/rec/mdiff4str/), [Paper](https://arxiv.org/abs/2512.01422))
@@ -95,6 +95,7 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 
 ## 近期更新
 
+- **2026.12.15**: 🔥 [OpenOCRv2 技术报告](https://arxiv.org/abs/2612.19433)已上线 [Hugging Face Papers](https://huggingface.co/papers/2612.19433)。可下载[评测数据](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)，或在[排行榜](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)中逐图对比模型预测结果。
 - **2026.12.11**: 🔥 新增 [OpenOCRv2](./docs/openocrv2.md) 的多语言文本检测与识别训练代码和配置，详见[快速开始](./docs/openocrv2.md#quick-start)和[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)。
 - **2026.12.01**: [UniRec-0.1B](https://eccv.ecva.net/virtual/2026/poster/5352)被ECCV 2026接收. 详见[文档](./docs/unirec.md)
 - **2026.09.21**: 🔥 发布 [ScriptMoE](./configs/rec/scriptmoe/)：基于脚本感知混合专家的全合一多语言场景文本识别，详见[Doc](./configs/rec/scriptmoe/)和[Demo&Model](https://huggingface.co/spaces/Yesianrohn/MultilingualOCR-Demo)
@@ -166,7 +167,7 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 | [ViT-CTC](./configs/rec/svtrs/)               |                                                                                                  | ✅       | ✅       |                                             |
 | [MDiff4STR](./configs/rec/mdiff4str/)         | [AAAI 2025 Oral](https://arxiv.org/abs/2512.01422)                                               | ✅       | ✅       |                                             |
 | [ScriptMoE](./configs/rec/scriptmoe/)         | Preprint                                                                                         | ✅       | ✅       | [YesianRohn](https://github.com/YesianRohn) |
-| [OpenOCRv2-Rec（AR 和 CTC）](./configs/rec/openocrv2/) | [技术报告](./docs/openocrv2.md#citation) | ✅ | ✅ | [YesianRohn](https://github.com/YesianRohn) |
+| [OpenOCRv2-Rec（AR 和 CTC）](./configs/rec/openocrv2/) | [arXiv 2026](https://arxiv.org/abs/2612.19433) | ✅ | ✅ | [YesianRohn](https://github.com/YesianRohn) |
 
 ### 场景文本检测(STD)
 
@@ -180,7 +181,7 @@ ______________________________________________________________________
 
 ## 引用
 
-OpenOCRv2 的引用见[技术报告](./docs/openocrv2.md#citation)。
+OpenOCRv2 技术报告的引用见 [BibTeX](./docs/openocrv2.md#citation)。
 
 如果我们的工作对您的研究有所帮助，请引用：
 
