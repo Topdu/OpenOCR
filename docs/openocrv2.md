@@ -1,6 +1,6 @@
 # OpenOCRv2: A general OCR system for scenes, documents, and multiple languages
 
-⚡\[[Quick Start](#quick-start)\] \[[Training](#model-training)\] \[[Technical Report](https://arxiv.org/abs/2612.19433)\] \[[Model](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[Evaluation Data](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[Leaderboard & Viewer](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\] \[[Citation](#citation)\]
+⚡\[[Quick Start](#quick-start)\] \[[Live Demo](https://huggingface.co/spaces/hugging-apps/openocrv2)\] \[[Training](#model-training)\] \[[Technical Report](https://arxiv.org/abs/2612.19433)\] \[[Model](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[Evaluation Data](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[Leaderboard & Viewer](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\] \[[Citation](#citation)\]
 
 ## Introduction
 
@@ -23,6 +23,8 @@ OpenOCRv2 supports Latin, Cyrillic, Chinese (Simplified and Traditional), Japane
 | OpenOCRv2-Rec-CTC | 22.0M | [CTC](../configs/rec/openocrv2/openocrv2_rec_ctc.yml) | [Hugging Face](https://huggingface.co/Yesianrohn/OpenOCRv2/tree/main/rec_ctc) |
 
 ## Quick Start
+
+[Try OpenOCRv2 on Hugging Face Spaces](https://huggingface.co/spaces/hugging-apps/openocrv2). Upload an image or select an example, choose AR or CTC, and click **Run OCR** to see the detected regions and recognized text. Thanks to Poli from Hugging Face for building the demo.
 
 Install the inference dependencies in the [Hugging Face model card](https://huggingface.co/Yesianrohn/OpenOCRv2) for your CPU or GPU environment. The pretrained models use the Transformers Python API.
 

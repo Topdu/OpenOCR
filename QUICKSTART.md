@@ -30,7 +30,7 @@ pip install ./build/dist/openocr_python-*.whl
 
 ## OpenOCRv2
 
-Use the [OpenOCRv2 Python quick start](./docs/openocrv2.md#quick-start) to detect and recognize text in **229 languages across 10 scripts** with either the AR or CTC recognizer. The [model guide](./docs/openocrv2.md) also covers detection only, crop recognition, and training from source.
+[Try OpenOCRv2 in your browser](https://huggingface.co/spaces/hugging-apps/openocrv2) or use the [OpenOCRv2 Python quick start](./docs/openocrv2.md#quick-start) to detect and recognize text in **229 languages across 10 scripts** with either the AR or CTC recognizer. The [model guide](./docs/openocrv2.md) also covers detection only, crop recognition, and training from source.
 
 ## Command Line Usage
 
