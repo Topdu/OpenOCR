@@ -62,10 +62,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-v2 = [
-    "numpy>=1.26,<3", "Pillow>=10", "safetensors>=0.4",
-    "threadpoolctl>=3.5", "huggingface-hub>=0.30,<3", "onnxruntime>=1.25,<2",
-]
+# Keep the original extra for compatibility. Its ONNX dependencies are now
+# installed by default on Python 3.11+. Some pip versions treat "v2" as a
+# version number when it appears in an extra dependency marker.
+v2 = []
 v2-openvino = [
     "numpy>=1.26,<3", "Pillow>=10", "safetensors>=0.4",
     "threadpoolctl>=3.5", "huggingface-hub>=0.30,<3", "openvino>=2026.0,<2027",
