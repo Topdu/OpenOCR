@@ -58,9 +58,6 @@ openocr --task det --input_path path/to/img
 
 # With visualization
 openocr --task det --input_path path/to/img --is_vis
-
-# Use polygon detection (more accurate for curved text)
-openocr --task det --input_path path/to/img --det_box_type poly
 ```
 
 #### 3. Text Recognition Only

@@ -17,7 +17,7 @@
 
 Paper:
 
-> **All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts** (Preprint, under review)
+> **All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts** ([AAAI 2027](https://arxiv.org/abs/2609.24058))
 > Xingsong Ye, Yongkun Du, Jiaxin Zhang, Zhixian Li, Chong Sun, Chen Li, Jing Lyu, Lianwen Jin, Zhineng Chen\*
 >
 > Institute of Trustworthy Embodied AI, Fudan University \ Shanghai Key Laboratory of Multimodal Embodied AI \ WeChat Vision, Tencent Inc. \ South China University of Technology
@@ -153,13 +153,13 @@ python tools/infer_rec.py --c configs/rec/scriptmoe/svtrv2_scriptmoe_mlt.yml --o
 
 ## Citation
 
-If you find our method useful for your reserach, please cite:
+If you find our method useful for your research, please cite:
 
 ```bibtex
-@article{Ye2026ScriptMoE,
+@inproceedings{Ye2027ScriptMoE,
   title={All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts},
   author={Xingsong Ye and Yongkun Du and Jiaxin Zhang and Zhixian Li and Chong Sun and Chen Li and Jing Lyu and Lianwen Jin and Zhineng Chen},
-  journal={arXiv preprint},
-  year={2026}
+  booktitle={AAAI},
+  year={2027}
 }
 ```
