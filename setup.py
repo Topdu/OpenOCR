@@ -47,7 +47,7 @@ setup(
     # Entry points for command-line scripts
     entry_points={
         'console_scripts': [
-            'openocr=openocr.cli:main',
+            'openocr=openocr.openocr:main',
             'openocr-v2=openocr.v2.__main__:main',
         ],
     },

@@ -4,7 +4,6 @@ prune tools
 
 include QUICKSTART.md
 include openocr/__main__.py
-include openocr/cli.py
 include openocr/__init__.py
 include openocr/demo_gradio.py
 include openocr/demo_opendoc.py

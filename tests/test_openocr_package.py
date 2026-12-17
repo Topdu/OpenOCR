@@ -34,6 +34,28 @@ class ReleaseTests(TestCase):
                         description.index('### OpenOCR Demo'))
         self.assertNotIn('local release candidate', description.lower())
 
+    def test_cli_entry_point(self):
+        scripts = {ep.name: ep for ep in distribution('openocr-python').entry_points
+                   if ep.group == 'console_scripts'}
+        self.assertEqual(scripts['openocr'].value, 'openocr.openocr:main')
+        self.assertIs(scripts['openocr'].load(), cli)
+        self.assertEqual(scripts['openocr-v2'].value, 'openocr.v2.__main__:main')
+
+    def test_cli_help(self):
+        for args, expected in [
+                (['--help'], ['ocrv2', 'detv2', 'recv2', 'launch_openocrv2_demo',
+                              'launch_openocr_demo', 'unirec', 'doc']),
+                (['--task', 'ocrv2', '--help'], ['--kind', '--offline']),
+                (['--task=launch_openocrv2_demo', '--help'], ['--server_port']),
+                (['--task', 'ocr', '--help'], ['--return_mask']),
+        ]:
+            with self.subTest(args=args), redirect_stdout(io.StringIO()) as out, \
+                    self.assertRaises(SystemExit) as exc:
+                cli(args)
+            self.assertEqual(exc.exception.code, 0)
+            for value in expected:
+                self.assertIn(value, out.getvalue())
+
     def test_api_examples(self):
         doc = description.split('## Python API Usage')[1].split(
             '## Common Parameters')[0]

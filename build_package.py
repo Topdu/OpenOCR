@@ -44,7 +44,7 @@ def create_package_structure():
 
     # List of files to copy
     files_to_copy = [
-        '__init__.py', '__main__.py', 'cli.py', 'openocr.py', 'demo_gradio.py',
+        '__init__.py', '__main__.py', 'openocr.py', 'demo_gradio.py',
         'demo_opendoc.py', 'demo_unirec.py'
     ]
     # Copy files

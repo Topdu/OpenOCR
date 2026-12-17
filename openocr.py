@@ -3,6 +3,8 @@ OpenOCR Unified Interface
 Provides a single entry point for all OCR tasks with task-based dispatching.
 
 Supported tasks:
+- 'ocrv2', 'detv2', 'recv2': End-to-end OCR, detection and recognition with OpenOCRv2
+- 'launch_openocrv2_demo': Launch the OpenOCRv2 Gradio demo
 - 'ocr': End-to-end OCR (detection + recognition)
 - 'det': Text detection only
 - 'rec': Text recognition only
@@ -20,7 +22,7 @@ from __future__ import print_function
 import os
 import sys
 import argparse
-from typing import Optional, Dict
+from typing import Optional
 
 __dir__ = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(__dir__)
@@ -297,8 +299,22 @@ class OpenOCR:
             return self.model.save_visualization(result, output_path)
 
 
-def main():
-    """Command-line interface for OpenOCR unified interface"""
+def main(argv=None):
+    """Dispatch OpenOCR and OpenOCRv2 tasks from the same command line."""
+    argv = sys.argv[1:] if argv is None else list(argv)
+    v2_tasks = ('ocrv2', 'detv2', 'recv2', 'launch_openocrv2_demo')
+
+    # Select the task before parsing options whose defaults differ between versions.
+    selector = argparse.ArgumentParser(add_help=False)
+    selector.add_argument('--task')
+    selected, _ = selector.parse_known_args(argv)
+    if selected.task in v2_tasks:
+        if __package__:
+            from .v2.cli import unified_main
+        else:  # python openocr.py from a source checkout
+            from v2.cli import unified_main
+        return unified_main(argv, demo=selected.task == 'launch_openocrv2_demo')
+
     parser = argparse.ArgumentParser(
         description='OpenOCR Unified Interface - Single entry point for all OCR tasks',
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -316,6 +332,12 @@ Command-line Usage:
      python openocr.py --task ocr --input_path image.jpg
 
 Examples:
+  # OpenOCRv2 (use --task ocrv2 --help for model options)
+  openocr --task ocrv2 --input_path image.jpg
+  openocr --task detv2 --input_path image.jpg
+  openocr --task recv2 --input_path word.jpg
+  openocr --task launch_openocrv2_demo --server_port 7863
+
   # Detection task
   openocr --task det --input_path image.jpg
 
@@ -360,8 +382,11 @@ For more information, visit: https://github.com/Topdu/OpenOCR
         type=str,
         required=True,
         default='ocr',
-        choices=['det', 'rec', 'ocr', 'unirec', 'doc', 'launch_openocr_demo', 'launch_unirec_demo', 'launch_opendoc_demo'],
-        help='Task type: det (detection), rec (recognition), ocr (detection+recognition), unirec (universal recognition), doc (document OCR), launch_*_demo (launch Gradio demo)'
+        choices=['det', 'rec', 'ocr', 'unirec', 'doc', 'launch_openocr_demo',
+                 'launch_unirec_demo', 'launch_opendoc_demo', *v2_tasks],
+        help='Task type: det/detv2 (detection), rec/recv2 (recognition), '
+             'ocr/ocrv2 (detection and recognition), unirec (universal recognition), '
+             'doc (document OCR), launch_*_demo (launch Gradio demo)'
     )
 
     # Unified input/output parameters
@@ -412,7 +437,7 @@ For more information, visit: https://github.com/Topdu/OpenOCR
     parser.add_argument('--save_markdown', action='store_true', help='[Doc] Save Markdown results')
     parser.add_argument('--no_auto_download', action='store_true', help='Disable automatic model download')
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     # use_gpu is already a string from argparse choices
 

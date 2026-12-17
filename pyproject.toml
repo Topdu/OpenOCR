@@ -101,7 +101,7 @@ Repository = "https://github.com/Topdu/OpenOCR"
 "Bug Reports" = "https://github.com/Topdu/OpenOCR/issues"
 
 [project.scripts]
-openocr = "openocr.cli:main"
+openocr = "openocr.openocr:main"
 openocr-v2 = "openocr.v2.__main__:main"
 
 [tool.setuptools]

@@ -11,8 +11,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(__dir__, '..')))
 # from .tools.infer_e2e import OpenOCRE2E, OpenDetector, OpenRecognizer
 # from .tools.infer_unirec_onnx import UniRecONNX
 # from .tools.infer_doc_onnx import OpenDocONNX
-from .openocr import OpenOCR
-from .cli import main
+from .openocr import OpenOCR, main
 from .v2 import OpenOCRv2
 
 __version__ = '0.2.0'
