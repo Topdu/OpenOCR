@@ -1,0 +1,12 @@
+OpenOCRv2 inference integration
+
+Derived from Yesianrohn/OpenOCRv2, revision
+8737eab03a270d2707c0b8ae7ad62b21b55650c7, under Apache-2.0.
+https://huggingface.co/Yesianrohn/OpenOCRv2
+
+CPU runtime adapted from Yesianrohn/OpenOCRv2-CPU 0.1.0.
+TensorRT runtime adapted from Yesianrohn/OpenOCRv2-TensorRT 0.2.0.
+Modifications include a unified public class, task-specific weight loading,
+backend selection, offline support and output adapters.
+
+Model weights, datasets and hardware libraries are distributed separately.

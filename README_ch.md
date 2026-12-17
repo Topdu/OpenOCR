@@ -28,10 +28,13 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 
 - 🔥**OpenOCRv2：面向场景、文档与多语言的通用 OCR 系统**
 
-  - ⚡\[[快速开始](./docs/openocrv2.md#quick-start)\] \[[在线体验](https://huggingface.co/spaces/hugging-apps/openocrv2)\] \[[训练](./docs/openocrv2.md#model-training)\] \[[技术报告](https://arxiv.org/abs/2612.19433)\] \[[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[评测数据](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[排行榜与可视化](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\]
-  - AR 和 CTC 两个识别器均支持 **229 种语言，涵盖 10 种书写系统**，推理时无需指定语种。
-  - 基于 OpenOCR Team 的 LRANet、Prism 和 SVTRv2 算法改进，支持文本检测与识别。
-  - 将 940 万参数的文本轮廓检测器与 3670 万参数的自回归识别器或 2200 万参数的 CTC 识别器组合使用。
+  - ⚡\[[快速开始](./docs/openocrv2.md#quick-start)\] [![HuggingFace](https://img.shields.io/badge/OpenOCRv2-_Demo_on_HuggingFace-yellow?logo=data:image/png;base64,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&labelColor=white)](https://huggingface.co/spaces/hugging-apps/openocrv2)
+    [![arXiv](https://img.shields.io/badge/OpenOCRv2-技术报告-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2612.19433) \[[本地Demo](./QUICKSTART.md#openocrv2-demo)\] \[[模型下载](https://huggingface.co/Yesianrohn/OpenOCRv2)\] \[[训练](./docs/openocrv2.md#model-training)\] \[[评测数据](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)\] \[[排行榜与可视化](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)\]
+  - [技术文档](./docs/openocrv2.md)
+    - 基于 OpenOCR Team 的 LRANet、Prism 和 SVTRv2 算法改进，支持文本检测与识别。
+    - 将 940 万参数的检测器与 3670 万参数的自回归（AR）识别器或 2200 万参数的 CTC 识别器组合使用。
+    - [x] 两个识别器均支持 **229 种语言，涵盖 10 种书写系统**，无需手动指定语种。
+    - [x] 支持通过 `openocr-python` 进行[文本检测、识别和端到端 OCR](./QUICKSTART.md#command-line-usage)。
 
 - 🔥**OpenDoc-0.1B: Ultra-Lightweight Document Parsing System with 0.1B Parameters**
 
@@ -77,8 +80,8 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 
 ## 自研OCR算法
 
-- [**OpenOCRv2**](./docs/openocrv2.md)（*OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems.* [arXiv:2612.19433](https://arxiv.org/abs/2612.19433)，[BibTeX](./docs/openocrv2.md#citation)，[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)）
-- [**ScriptMoE**](./configs/rec/scriptmoe/) (*Xingsong Ye, Yongkun Du, Jiaxin Zhang, Zhixian Li, Chong Sun, Chen Li, Jing Lyu, Lianwen Jin, Zhineng Chen\*. All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts,* Preprint. [Doc](./configs/rec/scriptmoe/), [Code](https://github.com/YesianRohn/ScriptMoE), [Demo&Model](https://huggingface.co/spaces/Yesianrohn/MultilingualOCR-Demo))
+- [**OpenOCRv2**](./docs/openocrv2.md) (*Xingsong Ye, Yongkun Du, Yuchen Su, Yanglin Huang, Zhixian Li, Cong Xu, Leyu Zhou, Conghan Yue, Zuxuan Wu, Yu-Gang Jiang, Zhineng Chen\*. OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems,* Technical Report, 2026. [Doc](./docs/openocrv2.md), [Paper](https://arxiv.org/abs/2612.19433))
+- [**ScriptMoE**](./configs/rec/scriptmoe/) (*Xingsong Ye, Yongkun Du, Jiaxin Zhang, Zhixian Li, Chong Sun, Chen Li, Jing Lyu, Lianwen Jin, Zhineng Chen\*. All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts,* AAAI 2027. [Doc](./configs/rec/scriptmoe/), [Paper](https://arxiv.org/abs/2609.24058), [Code](https://github.com/YesianRohn/ScriptMoE), [Demo&Model](https://huggingface.co/spaces/Yesianrohn/MultilingualOCR-Demo))
 - [**UniRec-0.1B**](./configs/rec/unirec/) (*Yongkun Du, Zhineng Chen, Yazhen Xie, Weikang Bai, Hao Feng, Wei Shi, Yuchen Su, Can Huang, Yu-Gang Jiang. UniRec-0.1B: Unified Text and Formula Recognition with 0.1B Parameters,* ECCV 2026. [Doc](./docs/unirec.md), [Paper](https://eccv.ecva.net/virtual/2026/poster/5352))
 - [**MDiff4STR**](./configs/rec/mdiff4str/) (*Yongkun Du, Miaomiao Zhao, Songlin Fan, Zhineng Chen\*, Caiyan Jia, Yu-Gang Jiang. MDiff4STR: Mask Diffusion Model for Scene Text Recognition,* AAAI 2026 Oral. [Doc](./configs/rec/mdiff4str/), [Paper](https://arxiv.org/abs/2512.01422))
 - [**CMER**](./configs/rec/cmer/) (*Weikang Bai, Yongkun Du, Yuchen Su, Yazhen Xie, Zhineng Chen\*. Complex Mathematical Expression Recognition: Benchmark, Large-Scale Dataset and Strong Baseline,* AAAI 2026. [Doc](./configs/rec/cmer/), [Paper](https://arxiv.org/abs/2512.13731).)
@@ -96,10 +99,11 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 
 ## 近期更新
 
+- **2026.12.17**: 🔥 `openocr-python` 0.2.0 新增 OpenOCRv2，支持 `ocrv2`、`detv2`、`recv2` 和[本地 Demo](./QUICKSTART.md#openocrv2-demo)，详见[快速开始](./QUICKSTART.md)。
 - **2026.12.15**: 🔥 [OpenOCRv2 技术报告](https://arxiv.org/abs/2612.19433)已上线 [Hugging Face Papers](https://huggingface.co/papers/2612.19433)。可下载[评测数据](https://huggingface.co/datasets/Yesianrohn/OpenOCRv2-Eval)，或在[排行榜](https://huggingface.co/spaces/Yesianrohn/OpenOCRv2-Eval-Viewer)中逐图对比模型预测结果。
 - **2026.12.11**: 🔥 新增 [OpenOCRv2](./docs/openocrv2.md) 的多语言文本检测与识别训练代码和配置，详见[快速开始](./docs/openocrv2.md#quick-start)和[模型](https://huggingface.co/Yesianrohn/OpenOCRv2)。
 - **2026.12.01**: [UniRec-0.1B](https://eccv.ecva.net/virtual/2026/poster/5352)被ECCV 2026接收. 详见[文档](./docs/unirec.md)
-- **2026.09.21**: 🔥 发布 [ScriptMoE](./configs/rec/scriptmoe/)：基于脚本感知混合专家的全合一多语言场景文本识别，详见[Doc](./configs/rec/scriptmoe/)和[Demo&Model](https://huggingface.co/spaces/Yesianrohn/MultilingualOCR-Demo)
+- **2026.09.21**: 🔥 发布 [ScriptMoE](./configs/rec/scriptmoe/)（AAAI 2027）：基于脚本感知混合专家的全合一多语言场景文本识别，详见[Doc](./configs/rec/scriptmoe/)和[Demo&Model](https://huggingface.co/spaces/Yesianrohn/MultilingualOCR-Demo)
 - **2026.02.12**: 🔥 发布 openocr-python 0.1.5，支持PDF文件作为输入；文档元素并行识别；增加Agent [skill](https://clawhub.ai/Topdu/openocr-skill)，[使用说明文档](./QUICKSTART.md)
 - **2026.02.06**: 🔥 发布 openocr-python 0.1.3，采用统一接口实现OpenOCR、文档解析OpenDoc-0.1B和UniRec-0.1B，[使用说明文档](./QUICKSTART.md)
 - **2026.01.13**: 🔥 开源 [CMER](./configs/rec/cmer/) 代码和 and [MER-17M](https://huggingface.co/datasets/topdu/MER-17M) 数据集.
@@ -167,22 +171,22 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 | [ResNet+Trans-CTC](./configs/rec/svtrs/)      |                                                                                                  | ✅       | ✅       |                                             |
 | [ViT-CTC](./configs/rec/svtrs/)               |                                                                                                  | ✅       | ✅       |                                             |
 | [MDiff4STR](./configs/rec/mdiff4str/)         | [AAAI 2025 Oral](https://arxiv.org/abs/2512.01422)                                               | ✅       | ✅       |                                             |
-| [ScriptMoE](./configs/rec/scriptmoe/)         | Preprint                                                                                         | ✅       | ✅       | [YesianRohn](https://github.com/YesianRohn) |
-| [OpenOCRv2-Rec（AR 和 CTC）](./configs/rec/openocrv2/) | [arXiv 2026](https://arxiv.org/abs/2612.19433) | ✅ | ✅ | [YesianRohn](https://github.com/YesianRohn) |
+| [ScriptMoE](./configs/rec/scriptmoe/)         | [AAAI 2027](https://arxiv.org/abs/2609.24058)                                                    | ✅       | ✅       | [YesianRohn](https://github.com/YesianRohn) |
+| [OpenOCRv2-Rec](./configs/rec/openocrv2/)     | [技术报告 2026](https://arxiv.org/abs/2612.19433)                                                | ✅       | ✅       | [YesianRohn](https://github.com/YesianRohn) |
 
 ### 场景文本检测(STD)
 
-- [OpenOCRv2-Det](./configs/det/openocrv2/)提供[训练说明](./docs/openocrv2.md#text-detection)和[预训练模型](https://huggingface.co/Yesianrohn/OpenOCRv2/tree/main/det)。
+- [OpenOCRv2-Det](./configs/det/openocrv2/) 提供[训练说明](./docs/openocrv2.md#text-detection)和[预训练模型](https://huggingface.co/Yesianrohn/OpenOCRv2/tree/main/det)。
+- 第一代 [OpenOCR](./docs/openocr.md#2-text-detection-only) 支持独立文本检测，详见[检测模型配置](./configs/det/dbnet/repvit_db.yml)和[微调说明](./docs/finetune_det.md)。
 
 ### 端到端文本识别(Text Spotting)
 
 - [OpenOCRv2](./docs/openocrv2.md) 支持使用 AR 或 CTC 识别器进行[端到端文本检测与识别](./docs/openocrv2.md#quick-start)。
+- 第一代 [OpenOCR](./docs/openocr.md) 支持中英文[端到端文本检测与识别](./docs/openocr.md#1-text-detection--recognition-ocr)，提供移动端和服务器端两种模式。
 
 ______________________________________________________________________
 
 ## 引用
-
-OpenOCRv2 技术报告的引用见 [BibTeX](./docs/openocrv2.md#citation)。
 
 如果我们的工作对您的研究有所帮助，请引用：
 
@@ -203,11 +207,21 @@ OpenOCRv2 技术报告的引用见 [BibTeX](./docs/openocrv2.md#citation)。
   pages={36-55}
 }
 
-@article{Ye2026ScriptMoE,
+@inproceedings{Ye2027ScriptMoE,
   title={All-in-One Multilingual Scene Text Recognition with Script-aware Mixture-of-Experts},
   author={Xingsong Ye and Yongkun Du and Jiaxin Zhang and Zhixian Li and Chong Sun and Chen Li and Jing Lyu and Lianwen Jin and Zhineng Chen},
-  journal={arXiv preprint},
-  year={2026}
+  booktitle={AAAI},
+  year={2027}
+}
+
+@misc{ye2026openocrv2technicalreport20,
+  title={OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems},
+  author={Xingsong Ye and Yongkun Du and Yuchen Su and Yanglin Huang and Zhixian Li and Cong Xu and Leyu Zhou and Conghan Yue and Zuxuan Wu and Yu-Gang Jiang and Zhineng Chen},
+  year={2026},
+  eprint={2612.19433},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.19433},
 }
 ```
 

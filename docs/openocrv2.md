@@ -26,6 +26,26 @@ OpenOCRv2 supports Latin, Cyrillic, Chinese (Simplified and Traditional), Japane
 
 [Try OpenOCRv2 on Hugging Face Spaces](https://huggingface.co/spaces/hugging-apps/openocrv2). Upload an image or select an example, choose AR or CTC, and click **Run OCR** to see the detected regions and recognized text. Thanks to Poli from Hugging Face for building the demo.
 
+### Command Line Usage
+
+Follow the [installation instructions](../QUICKSTART.md#installation) for `openocr-python` 0.2.0. Use `mobile` for CTC recognition or `server` for AR recognition.
+
+```bash
+# Text detection and recognition
+openocr --task ocrv2 --input_path image.jpg --mode mobile
+openocr --task ocrv2 --input_path image.jpg --mode server
+
+# Text detection only
+openocr --task detv2 --input_path image.jpg
+
+# Text recognition only
+openocr --task recv2 --input_path word.jpg
+```
+
+See [Python API Usage](../QUICKSTART.md#python-api-usage) and the [local demo](../QUICKSTART.md#openocrv2-demo).
+
+### Transformers
+
 Install the inference dependencies in the [Hugging Face model card](https://huggingface.co/Yesianrohn/OpenOCRv2) for your CPU or GPU environment. The pretrained models use the Transformers Python API.
 
 ```python
