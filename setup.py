@@ -6,13 +6,15 @@ OpenOCR - Accurate and Efficient General OCR System
 from setuptools import setup, find_packages
 import os
 
+
 # Read the contents of README file
 def read_file(filename):
-    filepath = os.path.join(os.path.dirname(__file__), 'openocr', filename)
+    filepath = os.path.join(os.path.dirname(__file__), filename)
     if os.path.exists(filepath):
         with open(filepath, encoding='utf-8') as f:
             return f.read()
     return ''
+
 
 # Get version
 def get_version():
@@ -22,6 +24,7 @@ def get_version():
             if line.startswith('__version__'):
                 return line.split('=')[1].strip().strip('"').strip("'")
     return '0.1.0'
+
 
 setup(
     name='openocr-python',
@@ -44,7 +47,8 @@ setup(
     # Entry points for command-line scripts
     entry_points={
         'console_scripts': [
-            'openocr=openocr.openocr:main',
+            'openocr=openocr.cli:main',
+            'openocr-v2=openocr.v2.__main__:main',
         ],
     },
 

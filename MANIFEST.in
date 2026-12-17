@@ -2,15 +2,17 @@ prune opendet
 prune openrec
 prune tools
 
-
-include openocr/README.md
-include openocr/README_ch.md
+include QUICKSTART.md
+include openocr/__main__.py
+include openocr/cli.py
 include openocr/__init__.py
 include openocr/demo_gradio.py
 include openocr/demo_opendoc.py
 include openocr/demo_unirec.py
 include openocr/openocr.py
 include LICENSE
+include NOTICE
+recursive-include openocr/v2 *.py *.cu
 
 # Include all config files
 recursive-include openocr/configs *.yml *.yaml
