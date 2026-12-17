@@ -30,7 +30,7 @@ def create_package_structure():
     print(f'Creating {openocr_dir}...')
     os.makedirs(openocr_dir, exist_ok=True)
     # List of directories to copy
-    dirs_to_copy = ['configs', 'docs', 'opendet', 'openrec', 'tools', 'v2']
+    dirs_to_copy = ['configs', 'docs', 'opendet', 'openrec', 'tools']
 
     # Copy directories
     for dir_name in dirs_to_copy:

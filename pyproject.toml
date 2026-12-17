@@ -102,7 +102,7 @@ Repository = "https://github.com/Topdu/OpenOCR"
 
 [project.scripts]
 openocr = "openocr.openocr:main"
-openocr-v2 = "openocr.v2.__main__:main"
+openocr-v2 = "openocr.tools.infer.v2.__main__:main"
 
 [tool.setuptools]
 packages = {find = {}}
@@ -110,7 +110,7 @@ include-package-data = true
 
 [tool.setuptools.package-data]
 "*" = ["configs/**/*.yml", "configs/**/*.yaml", "*.ttf"]
-"openocr.v2.trt" = ["*.cu"]
+"openocr.tools.infer.v2.trt" = ["*.cu"]
 
 [tool.black]
 line-length = 88

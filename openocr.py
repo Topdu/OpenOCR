@@ -310,9 +310,9 @@ def main(argv=None):
     selected, _ = selector.parse_known_args(argv)
     if selected.task in v2_tasks:
         if __package__:
-            from .v2.cli import unified_main
+            from .tools.infer.v2.cli import unified_main
         else:  # python openocr.py from a source checkout
-            from v2.cli import unified_main
+            from tools.infer.v2.cli import unified_main
         return unified_main(argv, demo=selected.task == 'launch_openocrv2_demo')
 
     parser = argparse.ArgumentParser(

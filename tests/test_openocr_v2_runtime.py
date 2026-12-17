@@ -9,8 +9,8 @@ from unittest.mock import Mock, patch
 import numpy as np
 import onnxruntime as ort
 from openocr import OpenOCRv2
-from openocr.v2.cpu.runtime import Ort, _use_cuda
-from openocr.v2.api import _kind
+from openocr.tools.infer.v2.cpu.runtime import Ort, _use_cuda
+from openocr.tools.infer.v2.api import _kind
 
 GPU = 'CUDAExecutionProvider'
 CPU = 'CPUExecutionProvider'
@@ -61,7 +61,7 @@ class Alignment(unittest.TestCase):
             self.assertFalse(_use_cuda(ort, 'auto'))
 
     def test_init_fallback(self):
-        with patch('openocr.v2.cpu.runtime._use_cuda', return_value=True), \
+        with patch('openocr.tools.infer.v2.cpu.runtime._use_cuda', return_value=True), \
                 patch.object(ort, 'InferenceSession', side_effect=[RuntimeError('no CUDA'), model(CPU)]), \
                 self.assertWarns(RuntimeWarning):
             self.assertEqual(Ort('model', 4, 'auto').provider, CPU)
@@ -69,7 +69,7 @@ class Alignment(unittest.TestCase):
     def test_run_fallback(self):
         gpu = model(GPU)
         gpu.run.side_effect = RuntimeError('lost device')
-        with patch('openocr.v2.cpu.runtime._use_cuda', return_value=True), \
+        with patch('openocr.tools.infer.v2.cpu.runtime._use_cuda', return_value=True), \
                 patch.object(ort, 'InferenceSession', side_effect=[gpu, model(CPU)]):
             runner = Ort('model', 4, 'auto')
             with self.assertWarns(RuntimeWarning):
@@ -79,8 +79,8 @@ class Alignment(unittest.TestCase):
     def test_native_output_saved(self):
         det = Mock(backend='ort')
         det.ocr.return_value = {'text': [], 'regions': []}
-        with TemporaryDirectory() as folder, patch('openocr.v2.loading.load',
-                                                   return_value=(det, Mock())):
+        with TemporaryDirectory() as folder, patch(
+                'openocr.tools.infer.v2.loading.load', return_value=(det, Mock())):
             ocr = OpenOCRv2(task='ocr', mode='mobile', use_gpu='false')
             result = ocr(img_numpy=np.zeros((20, 20, 3), np.uint8),
                          save_dir=folder,
@@ -95,7 +95,7 @@ class Alignment(unittest.TestCase):
     def test_call_batch_num(self):
         rec = Mock(backend='ort')
         rec.side_effect = lambda items: [('a', .9)] * len(items)
-        with patch('openocr.v2.loading.load', return_value=(None, rec)):
+        with patch('openocr.tools.infer.v2.loading.load', return_value=(None, rec)):
             r = OpenOCRv2(task='rec', mode='server')
             result = r(img_numpy_list=[np.zeros((25, 25, 3), np.uint8)] * 3,
                        batch_num=2)

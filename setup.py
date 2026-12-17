@@ -48,7 +48,7 @@ setup(
     entry_points={
         'console_scripts': [
             'openocr=openocr.openocr:main',
-            'openocr-v2=openocr.v2.__main__:main',
+            'openocr-v2=openocr.tools.infer.v2.__main__:main',
         ],
     },
 

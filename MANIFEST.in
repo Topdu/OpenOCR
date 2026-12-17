@@ -11,7 +11,6 @@ include openocr/demo_unirec.py
 include openocr/openocr.py
 include LICENSE
 include NOTICE
-recursive-include openocr/v2 *.py *.cu
 
 # Include all config files
 recursive-include openocr/configs *.yml *.yaml
@@ -19,3 +18,4 @@ recursive-include openocr/opendet *.py
 recursive-include openocr/openrec *.py
 recursive-include openocr/tools *.py
 recursive-include openocr/tools *.txt
+recursive-include openocr/tools/infer/v2/trt *.cu

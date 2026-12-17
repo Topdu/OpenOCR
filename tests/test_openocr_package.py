@@ -39,7 +39,14 @@ class ReleaseTests(TestCase):
                    if ep.group == 'console_scripts'}
         self.assertEqual(scripts['openocr'].value, 'openocr.openocr:main')
         self.assertIs(scripts['openocr'].load(), cli)
-        self.assertEqual(scripts['openocr-v2'].value, 'openocr.v2.__main__:main')
+        self.assertEqual(scripts['openocr-v2'].value,
+                         'openocr.tools.infer.v2.__main__:main')
+        self.assertTrue(callable(scripts['openocr-v2'].load()))
+
+    def test_tensorrt_sources(self):
+        trt = Path(openocr.__file__).parent / 'tools' / 'infer' / 'v2' / 'trt'
+        for name in ('ar_opt.cu', 'kernels.cu', 'preprocess.cu', 'rec_resize.cu', 'warp.cu'):
+            self.assertTrue((trt / name).is_file(), name)
 
     def test_cli_help(self):
         for args, expected in [
@@ -110,7 +117,7 @@ class ReleaseTests(TestCase):
     def test_v2_route(self):
         for task in ['ocr', 'det', 'rec']:
             with self.subTest(task=task), tempfile.TemporaryDirectory() as tmp, \
-                    patch('openocr.v2.OpenOCRv2') as cls, redirect_stdout(io.StringIO()):
+                    patch('openocr.tools.infer.v2.OpenOCRv2') as cls, redirect_stdout(io.StringIO()):
                 folder = Path(tmp)
                 sample = folder / 'test.jpg'
                 sample.touch()
@@ -144,7 +151,7 @@ class ReleaseTests(TestCase):
 
     def test_legacy_demo_is_separate(self):
         with patch.dict(sys.modules, {'demo_gradio': SimpleNamespace(launch_demo=lambda **kwargs: None)}), \
-                patch('openocr.v2.demo.launch_demo') as new:
+                patch('openocr.tools.infer.v2.demo.launch_demo') as new:
             cli(['--task', 'launch_openocr_demo', '--server_port', '7860'])
             new.assert_not_called()
             cli([

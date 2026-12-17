@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(__dir__, '..')))
 # from .tools.infer_unirec_onnx import UniRecONNX
 # from .tools.infer_doc_onnx import OpenDocONNX
 from .openocr import OpenOCR, main
-from .v2 import OpenOCRv2
+from .tools.infer.v2 import OpenOCRv2
 
 __version__ = '0.2.0'
 
@@ -26,7 +26,7 @@ def launch_openocr_demo(*args, **kwargs):
 
 def launch_openocrv2_demo(*args, **kwargs):
     """Launch the OpenOCRv2 Gradio demo."""
-    from .v2.demo import launch_demo
+    from .tools.infer.v2.demo import launch_demo
     return launch_demo(*args, **kwargs)
 
 

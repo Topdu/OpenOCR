@@ -9,10 +9,10 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 from openocr import OpenOCR, OpenOCRv2
-from openocr.v2 import loading
-from openocr.v2.__main__ import main
-from openocr.v2.api import _clean
-from openocr.v2.inputs import iter_images
+from openocr.tools.infer.v2 import loading
+from openocr.tools.infer.v2.__main__ import main
+from openocr.tools.infer.v2.api import _clean
+from openocr.tools.infer.v2.inputs import iter_images
 
 
 class DummyDet:
@@ -46,7 +46,7 @@ class TestOpenOCRv2(unittest.TestCase):
 
     def test_separate_entry(self):
         self.assertEqual(OpenOCR.__module__, 'openocr.openocr')
-        self.assertEqual(OpenOCRv2.__module__, 'openocr.v2.api')
+        self.assertEqual(OpenOCRv2.__module__, 'openocr.tools.infer.v2.api')
 
     def test_strict_options(self):
         for options in (dict(task='doc'), dict(kind='xxx'),
@@ -85,7 +85,7 @@ class TestOpenOCRv2(unittest.TestCase):
             self.assertEqual(OpenOCRv2(task='det', backend='torch').precision, 'fp32')
 
     def test_offline_prefetch(self):
-        with patch('openocr.v2.cpu.download_model', return_value=self.root) as get:
+        with patch('openocr.tools.infer.v2.cpu.download_model', return_value=self.root) as get:
             self.assertEqual(
                 OpenOCRv2.download_model(task='rec',
                                          backend='onnx',
