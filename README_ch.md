@@ -172,7 +172,7 @@ OpenOCR 致力于构建一个为学术研究与实际应用搭建桥梁的通用
 | [ViT-CTC](./configs/rec/svtrs/)               |                                                                                                  | ✅       | ✅       |                                             |
 | [MDiff4STR](./configs/rec/mdiff4str/)         | [AAAI 2025 Oral](https://arxiv.org/abs/2512.01422)                                               | ✅       | ✅       |                                             |
 | [ScriptMoE](./configs/rec/scriptmoe/)         | [AAAI 2027](https://arxiv.org/abs/2609.24058)                                                    | ✅       | ✅       | [YesianRohn](https://github.com/YesianRohn) |
-| [OpenOCRv2-Rec](./configs/rec/openocrv2/)     | [arXiv 2026](https://arxiv.org/abs/2612.19433)                                                   | ✅       | ✅       | [YesianRohn](https://github.com/YesianRohn) |
+| [OpenOCRv2-Rec](./configs/rec/openocrv2/)     | [技术报告 2026](https://arxiv.org/abs/2612.19433)                                                | ✅       | ✅       | [YesianRohn](https://github.com/YesianRohn) |
 
 ### 场景文本检测(STD)
 

@@ -175,7 +175,7 @@ OpenOCR aims to build a comprehensive open-source ecosystem for General-OCR, bri
 | [ViT-CTC](./configs/rec/svtrs/)               |                                                                                                | ✅       | ✅         |                                             |
 | [MDiff4STR](./configs/rec/mdiff4str/)         | [AAAI 2025 Oral](https://arxiv.org/abs/2512.01422)                                             | ✅       | ✅         |                                             |
 | [ScriptMoE](./configs/rec/scriptmoe/)         | [AAAI 2027](https://arxiv.org/abs/2609.24058)                                                  | ✅       | ✅         | [YesianRohn](https://github.com/YesianRohn) |
-| [OpenOCRv2-Rec](./configs/rec/openocrv2/)     | [arXiv 2026](https://arxiv.org/abs/2612.19433)                                                 | ✅       | ✅         | [YesianRohn](https://github.com/YesianRohn) |
+| [OpenOCRv2-Rec](./configs/rec/openocrv2/)     | [Technical Report 2026](https://arxiv.org/abs/2612.19433)                                      | ✅       | ✅         | [YesianRohn](https://github.com/YesianRohn) |
 
 ### Scene Text Detection (STD)
 
