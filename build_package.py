@@ -38,12 +38,15 @@ def create_package_structure():
         dst = openocr_dir / dir_name
         if src.exists():
             print(f'Copying {dir_name}...')
-            shutil.copytree(src, dst)
+            shutil.copytree(src, dst, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         else:
             print(f'Warning: {dir_name} not found, skipping...')
 
     # List of files to copy
-    files_to_copy = ['__init__.py', 'openocr.py', 'demo_gradio.py', 'demo_opendoc.py', 'demo_unirec.py']
+    files_to_copy = [
+        '__init__.py', '__main__.py', 'openocr.py', 'demo_gradio.py',
+        'demo_opendoc.py', 'demo_unirec.py'
+    ]
     # Copy files
     for file_name in files_to_copy:
         src = root_dir / file_name
@@ -53,7 +56,10 @@ def create_package_structure():
             shutil.copy2(src, dst)
         else:
             print(f'Warning: {file_name} not found, skipping...')
-    files_to_copy = ['setup.py', 'MANIFEST.in', 'LICENSE', 'pyproject.toml', 'QUICKSTART.md']
+    files_to_copy = [
+        'setup.py', 'MANIFEST.in', 'LICENSE', 'NOTICE', 'pyproject.toml',
+        'QUICKSTART.md', 'README.md'
+    ]
     for file_name in files_to_copy:
         src = root_dir / file_name
         dst = root_dir / 'build' / file_name
@@ -62,8 +68,6 @@ def create_package_structure():
             shutil.copy2(src, dst)
         else:
             print(f'Warning: {file_name} not found, skipping...')
-
-
 
     # Verify __init__.py was copied and contains __version__
     init_file = openocr_dir / '__init__.py'
@@ -85,9 +89,9 @@ def build_wheel():
     root_dir = Path(__file__).parent.absolute()
     build_root = root_dir / 'build'
 
-    print('\n' + '='*60)
+    print('\n' + '=' * 60)
     print('Building wheel package...')
-    print('='*60 + '\n')
+    print('=' * 60 + '\n')
 
     # Clean previous builds
     dist_dir = build_root / 'dist'
@@ -113,9 +117,9 @@ def build_wheel():
         print('STDERR:', result.stderr)
 
     if result.returncode == 0:
-        print('\n' + '='*60)
+        print('\n' + '=' * 60)
         print('Build successful!')
-        print('='*60)
+        print('=' * 60)
         print(f'\nWheel package created in: {dist_dir}')
 
         # List created files
@@ -125,18 +129,18 @@ def build_wheel():
                 print(f'  - {file.name}')
         return True
     else:
-        print('\n' + '='*60)
+        print('\n' + '=' * 60)
         print('Build failed!')
-        print('='*60)
+        print('=' * 60)
         return False
 
 
 def main():
     """Main function"""
 
-    print('='*60)
+    print('=' * 60)
     print('OpenOCR Package Build Script')
-    print('='*60 + '\n')
+    print('=' * 60 + '\n')
 
     try:
         # Step 1: Create package structure
@@ -148,11 +152,11 @@ def main():
         success = build_wheel()
 
         if success:
-            print('\n' + '='*60)
+            print('\n' + '=' * 60)
             print('All steps completed successfully!')
-            print('='*60)
+            print('=' * 60)
             print('\nTo install the package, run:')
-            print(f'  pip install build/dist/openocr_python-*.whl')
+            print('  pip install build/dist/openocr_python-*.whl')
             print('\nAfter installation, you can use:')
             print('  openocr --help')
         else:

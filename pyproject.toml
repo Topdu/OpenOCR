@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openocr-python"
-version = "0.1.5"
+version = "0.2.0"
 description = "Accurate and Efficient General OCR System"
 readme = "QUICKSTART.md"
 requires-python = ">=3.8"
@@ -40,22 +40,44 @@ classifiers = [
 ]
 
 dependencies = [
-    "numpy",
+    "numpy; python_version < '3.11'",
     "opencv-python",
-    "Pillow",
+    "Pillow; python_version < '3.11'",
     "pyyaml",
     "tqdm",
     "rapidfuzz",
     "pyclipper",
     "pydantic",
     "shapely",
-    "huggingface-hub",
+    "huggingface-hub; python_version < '3.11'",
     "modelscope",
-    "onnxruntime",
-    "PyMuPDF",
+    "onnxruntime; python_version < '3.11'",
+    "onnxruntime>=1.25,<2; python_version >= '3.11'",
+    "numpy>=1.26,<3; python_version >= '3.11'",
+    "Pillow>=10; python_version >= '3.11'",
+    "safetensors>=0.4; python_version >= '3.11'",
+    "threadpoolctl>=3.5; python_version >= '3.11'",
+    "huggingface-hub>=0.30,<3; python_version >= '3.11'",
+    "PyMuPDF<2",
 ]
 
 [project.optional-dependencies]
+# Keep the original extra for compatibility. Its ONNX dependencies are now
+# installed by default on Python 3.11+. Some pip versions treat "v2" as a
+# version number when it appears in an extra dependency marker.
+v2 = []
+v2-openvino = [
+    "numpy>=1.26,<3", "Pillow>=10", "safetensors>=0.4",
+    "threadpoolctl>=3.5", "huggingface-hub>=0.30,<3", "openvino>=2026.0,<2027",
+]
+v2-torch = [
+    "numpy>=1.26,<3", "Pillow>=10", "safetensors>=0.4",
+    "huggingface-hub>=0.30,<3", "torch>=2.5,<3", "transformers>=4.50,<6",
+]
+v2-trt = [
+    "numpy>=1.26,<3", "Pillow>=10", "safetensors>=0.4",
+    "huggingface-hub>=1.0,<3", "torch>=2.5,<3", "transformers>=4.50,<6",
+]
 onnx-gpu = [
     "onnxruntime-gpu",
 ]
@@ -80,6 +102,7 @@ Repository = "https://github.com/Topdu/OpenOCR"
 
 [project.scripts]
 openocr = "openocr.openocr:main"
+openocr-v2 = "openocr.tools.infer.v2.__main__:main"
 
 [tool.setuptools]
 packages = {find = {}}
@@ -87,6 +110,7 @@ include-package-data = true
 
 [tool.setuptools.package-data]
 "*" = ["configs/**/*.yml", "configs/**/*.yaml", "*.ttf"]
+"openocr.tools.infer.v2.trt" = ["*.cu"]
 
 [tool.black]
 line-length = 88
