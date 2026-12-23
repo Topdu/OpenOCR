@@ -122,15 +122,12 @@ class MPGLabelDecode(BaseRecLabelDecode):
         """ convert text-index into text-label. """
         result_list = []
         for batch_idx, text in enumerate(text_index):
-            wp_pred = self.wp_tokenizer.decode(text)
-            wp_pred_EOS = wp_pred.find('[SEP]')
-            wp_pred = wp_pred[:wp_pred_EOS]
+            wp_pred = self.wp_tokenizer.decode(text).partition('[SEP]')[0]
             if text_prob is not None:
                 try:
-                    # print(text.cpu().tolist())
                     wp_pred_EOS_index = text.cpu().tolist().index(102) + 1
-                except:
-                    wp_pred_EOS_index = -1
+                except ValueError:
+                    wp_pred_EOS_index = None
                 wp_pred_max_prob = text_prob[batch_idx][:wp_pred_EOS_index]
                 try:
                     wp_confidence_score = wp_pred_max_prob.cumprod(
