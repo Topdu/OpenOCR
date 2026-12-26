@@ -33,6 +33,10 @@ def build_post_process(config, global_config=None):
 
     assert module_name in module_mapping, Exception(
         'post process only support {}'.format(list(module_mapping.keys())))
+    if config.get('rec_format') and module_name != 'CTCLabelDecode':
+        raise ValueError(
+            f'rec_format is only supported by CTCLabelDecode, not {module_name}.'
+        )
 
     module_path = module_mapping[module_name]
 

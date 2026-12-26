@@ -198,7 +198,8 @@ class OpenRecognizer:
                  backend='torch',
                  onnx_model_path=None,
                  use_gpu='auto',
-                 numId=0):
+                 numId=0,
+                 rec_format=None):
         """
         Args:
             config (dict, optional): 配置信息。默认为None。
@@ -207,6 +208,7 @@ class OpenRecognizer:
             onnx_model_path (str): ONNX模型路径（仅当backend='onnx'时需要）
             use_gpu (str, optional): GPU使用策略，可选值为'auto'/'true'/'false'。默认为'auto'。
             numId (int, optional): 设备编号。默认为0。
+            rec_format (str | list[str], optional): 期望的文本格式，如 ['AA999', '9999']，'A' 表示大写字母，'9' 表示数字。默认为None。
         """
 
         # Auto-switch backend for server mode
@@ -237,6 +239,8 @@ class OpenRecognizer:
             raise ValueError(f"use_gpu must be 'auto', 'true', or 'false', got '{use_gpu}'")
 
         config['Global']['device'] = device
+        if rec_format is not None:
+            config['Global']['rec_format'] = rec_format
 
         self.cfg = config
         # 公共初始化
