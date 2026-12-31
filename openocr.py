@@ -22,7 +22,7 @@ from __future__ import print_function
 import os
 import sys
 import argparse
-from typing import Optional
+from typing import List, Optional, Union
 
 __dir__ = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(__dir__)
@@ -72,6 +72,8 @@ class OpenOCR:
         use_chart_recognition: bool = True,
         auto_download: bool = True,
         max_parallel_blocks: int = 4,
+        # OCR/Rec task parameters
+        rec_format: Optional[Union[str, List[str]]] = None,
     ):
         """
         Initialize OpenOCR unified interface.
@@ -103,6 +105,10 @@ class OpenOCR:
             use_chart_recognition: Whether to recognize charts
             auto_download: Whether to auto-download missing models
             max_parallel_blocks: Maximum number of blocks to process in parallel for VLM recognition (doc task only, default: 4)
+
+            # OCR/Rec task parameters
+            rec_format: One or more expected formats of the text, such as ['AA999', '9999'],
+                where 'A' is an uppercase letter and '9' is a digit. Other text is kept as it is.
         """
         self.task = task.lower()
         self.model = None
@@ -131,7 +137,8 @@ class OpenOCR:
                 mode=mode,
                 backend=backend,
                 onnx_model_path=onnx_rec_model_path,
-                use_gpu=use_gpu
+                use_gpu=use_gpu,
+                rec_format=rec_format
             )
         elif self.task == 'ocr':
             self._init_ocr_task(
@@ -141,7 +148,8 @@ class OpenOCR:
                 onnx_rec_model_path=onnx_rec_model_path,
                 drop_score=drop_score,
                 det_box_type=det_box_type,
-                use_gpu=use_gpu
+                use_gpu=use_gpu,
+                rec_format=rec_format
             )
         elif self.task == 'unirec':
             self._init_unirec_task(
@@ -344,6 +352,9 @@ Examples:
   # Recognition task
   openocr --task rec --input_path image.jpg --mode server
 
+  # Recognition task with expected text formats (A: uppercase letter, 9: digit)
+  openocr --task rec --input_path image.jpg --rec_format AA999 9999
+
   # OCR task (detection + recognition)
   openocr --task ocr --input_path image.jpg --is_vis
 
@@ -416,6 +427,8 @@ For more information, visit: https://github.com/Topdu/OpenOCR
     parser.add_argument('--det_box_type', type=str, default='quad', choices=['quad', 'poly'], help='[Det/OCR] Box type')
     parser.add_argument('--is_vis', action='store_true', help='[Det/OCR] Visualize results')
     parser.add_argument('--rec_batch_num', type=int, default=6, help='[Rec/OCR] Recognition batch size')
+    parser.add_argument('--rec_format', type=str, nargs='+', metavar='FORMAT',
+                        help='[Rec/OCR] Expected text formats, e.g. AA999 9999 (A: uppercase letter, 9: digit)')
     parser.add_argument('--return_mask', action='store_true', help='[Det] Return detection mask')
 
     # UniRec task parameters
@@ -557,7 +570,8 @@ For more information, visit: https://github.com/Topdu/OpenOCR
                 mode=args.mode,
                 backend=args.backend,
                 onnx_rec_model_path=args.onnx_rec_model_path,
-                use_gpu=args.use_gpu
+                use_gpu=args.use_gpu,
+                rec_format=args.rec_format
             )
 
             from tools.utils.utility import get_image_file_list
@@ -606,7 +620,8 @@ For more information, visit: https://github.com/Topdu/OpenOCR
                 onnx_rec_model_path=args.onnx_rec_model_path,
                 drop_score=args.drop_score,
                 det_box_type=args.det_box_type,
-                use_gpu=args.use_gpu
+                use_gpu=args.use_gpu,
+                rec_format=args.rec_format
             )
 
             results, time_dicts = openocr(

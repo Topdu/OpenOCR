@@ -141,6 +141,28 @@ score = results[0]['score']
 print(f"Text: {text}, Confidence: {score}")
 ```
 
+#### 4. Expected Text Formats
+
+The recognizer can confuse characters that look alike, such as reading the letter `O` as `0` next to digits. If you know what the text looks like, for example race numbers, plates or ID numbers, pass one or more expected formats with `rec_format`. It works for the `rec` and `ocr` tasks.
+
+```python
+from openocr import OpenOCR
+
+# Race numbers such as AB101 and 1234
+ocr = OpenOCR(task='ocr', rec_format=['AA999', '9999'])
+```
+
+```bash
+openocr --task ocr --input_path path/to/img --rec_format AA999 9999
+```
+
+In a format, `A` is an uppercase letter, `9` is a digit, and punctuation stands for itself, as in `AA-999`.
+
+- A format applies to text with the same number of characters. Text that fits none of the formats is returned as it was read, and so is all text when `rec_format` is not set.
+- If several formats fit, the most probable reading is used. Formats that differ only in letter or digit at a position, such as `AA999` and `99999`, both fit `OO917`, so listing both corrects fewer errors.
+- List every format that occurs with a given length. With only `AA999`, a correctly read `L0250` becomes `LO250`.
+- The score is that of the original reading, so `drop_score` filters the same results with or without a format.
+
 ## Get Started with Source
 
 #### Dependencies:

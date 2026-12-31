@@ -2,6 +2,8 @@ import re
 
 import numpy as np
 
+from .rec_format import RecFormat
+
 
 class BaseRecLabelDecode(object):
     """Convert between text-label and text-index."""
@@ -97,9 +99,12 @@ class CTCLabelDecode(BaseRecLabelDecode):
     def __init__(self,
                  character_dict_path=None,
                  use_space_char=False,
+                 rec_format=None,
                  **kwargs):
         super(CTCLabelDecode, self).__init__(character_dict_path,
                                              use_space_char)
+        self.rec_format = RecFormat(rec_format,
+                                    self.character) if rec_format else None
 
     def __call__(self, preds, batch=None, **kwargs):
         # preds = preds['res']
@@ -108,6 +113,10 @@ class CTCLabelDecode(BaseRecLabelDecode):
         preds_idx = preds.argmax(axis=2)
         preds_prob = preds.max(axis=2)
         text = self.decode(preds_idx, preds_prob, is_remove_duplicate=True)
+        if self.rec_format is not None:
+            # The score stays that of the plain reading.
+            text = [(self.rec_format(prob) or plain, score)
+                    for prob, (plain, score) in zip(preds, text)]
         if batch is None:
             return text
         label = self.decode(batch[1])

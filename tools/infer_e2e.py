@@ -84,7 +84,8 @@ class OpenOCRE2E(object):
                  onnx_rec_model_path=None,
                  drop_score=0.5,
                  det_box_type='quad',
-                 use_gpu='auto'):
+                 use_gpu='auto',
+                 rec_format=None):
         """
         初始化函数，用于初始化OCR引擎的相关配置和组件。
 
@@ -93,6 +94,7 @@ class OpenOCRE2E(object):
             drop_score (float, optional): 检测框的置信度阈值，低于该阈值的检测框将被丢弃。默认为0.5。
             det_box_type (str, optional): 检测框的类型，可选值为'quad' and 'poly'。默认为'quad'。
             use_gpu (str, optional): GPU使用策略，可选值为'auto'/'true'/'false'。默认为'auto'。
+            rec_format (str | list[str], optional): 期望的文本格式，如 ['AA999', '9999']，'A' 表示大写字母，'9' 表示数字。默认为None。
 
         Returns:
             无返回值。
@@ -135,7 +137,8 @@ class OpenOCRE2E(object):
                                           onnx_model_path=onnx_det_model_path,
                                           use_gpu=use_gpu)
         self.text_recognizer = OpenRecognizer(
-            cfg_rec, backend=backend, onnx_model_path=onnx_rec_model_path, use_gpu=use_gpu)
+            cfg_rec, backend=backend, onnx_model_path=onnx_rec_model_path, use_gpu=use_gpu,
+            rec_format=rec_format)
         self.det_box_type = det_box_type
         self.drop_score = drop_score
 
@@ -445,6 +448,11 @@ def main():
                         default='auto',
                         choices=['auto', 'true', 'false'],
                         help='GPU usage strategy: auto (detect automatically), true (force GPU), false (force CPU)')
+    parser.add_argument('--rec_format',
+                        type=str,
+                        nargs='+',
+                        metavar='FORMAT',
+                        help='Expected text formats, e.g. AA999 9999 (A: uppercase letter, 9: digit)')
     args = parser.parse_args()
 
     img_path = args.img_path
@@ -463,6 +471,7 @@ def main():
                        onnx_rec_model_path=onnx_rec_model_path,
                        drop_score=drop_score,
                        det_box_type='quad',
+                       rec_format=args.rec_format,
                        use_gpu=use_gpu)  # det_box_type: 'quad' or 'poly'
     text_sys(img_path=img_path, save_dir=save_dir, is_visualize=is_visualize)
 

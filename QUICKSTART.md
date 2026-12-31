@@ -382,6 +382,7 @@ doc_parser.save_visualization(result, './output')
 - `--use_gpu` accepts `auto` (default), `true` or `false`. Use `--use_gpu false` to run on CPU.
 - `--mode` selects `mobile` (default) or `server` for both versions.
 - `--is_vis` saves visualizations for OCR and detection.
+- `--rec_format` sets one or more expected text formats for `ocr` and `rec`, such as `AA999 9999`, where `A` is an uppercase letter and `9` is a digit. See [Expected Text Formats](https://github.com/Topdu/OpenOCR/blob/main/docs/openocr.md#4-expected-text-formats).
 - `--save_vis`, `--save_json` and `--save_markdown` select OpenDoc outputs.
 
 For OpenOCRv2, run `openocr --task ocrv2 --help` to see all options.
