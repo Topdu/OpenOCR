@@ -16,13 +16,13 @@ class DetectionIoUEvaluator(object):
     def evaluate_image(self, gt, pred):
 
         def get_union(pD, pG):
-            return Polygon(pD).union(Polygon(pG)).area
+            return pD.union(pG).area
 
         def get_intersection_over_union(pD, pG):
             return get_intersection(pD, pG) / get_union(pD, pG)
 
         def get_intersection(pD, pG):
-            return Polygon(pD).intersection(Polygon(pG)).area
+            return pD.intersection(pG).area
 
         def compute_ap(confList, matchList, numGtCare):
             correct = 0
@@ -76,10 +76,10 @@ class DetectionIoUEvaluator(object):
         for n in range(len(gt)):
             points = gt[n]['points']
             dontCare = gt[n]['ignore']
-            if not Polygon(points).is_valid:
+            gtPol = Polygon(points)
+            if not gtPol.is_valid:
                 continue
 
-            gtPol = points
             gtPols.append(gtPol)
             gtPolPoints.append(points)
             if dontCare:
@@ -92,17 +92,17 @@ class DetectionIoUEvaluator(object):
 
         for n in range(len(pred)):
             points = pred[n]['points']
-            if not Polygon(points).is_valid:
+            detPol = Polygon(points)
+            if not detPol.is_valid:
                 continue
 
-            detPol = points
             detPols.append(detPol)
             detPolPoints.append(points)
             if len(gtDontCarePolsNum) > 0:
                 for dontCarePol in gtDontCarePolsNum:
                     dontCarePol = gtPols[dontCarePol]
                     intersected_area = get_intersection(dontCarePol, detPol)
-                    pdDimensions = Polygon(detPol).area
+                    pdDimensions = detPol.area
                     precision = (0 if pdDimensions == 0 else intersected_area /
                                  pdDimensions)
                     if precision > self.area_precision_constraint:
